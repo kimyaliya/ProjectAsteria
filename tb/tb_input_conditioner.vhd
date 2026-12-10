@@ -5,7 +5,7 @@ use ieee.numeric_std.all;
 entity tb_input_conditioner is
 end entity tb_input_conditioner;
 
-architecture Sim of tb_input_conditioner is
+architecture Behavioral of tb_input_conditioner is
     constant CLK_PERIOD     : time     := 40 ns; -- 25 MHz clock
     constant TB_DEB_TICKS   : positive := 10;    -- small count so sim doesn't take forever
 
@@ -126,4 +126,4 @@ begin
         wait;
     end process;
 
-end architecture Sim;
+end architecture Behavioral;
