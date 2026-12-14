@@ -1,0 +1,1 @@
+Source A: synthetic GOES-like profiles from the team HTML simulator. Not actual NOAA observations.
