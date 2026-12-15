@@ -3,11 +3,12 @@ use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 use work.stardeck_pkg.all;
 
--- Control FSM + settings registers (Person 3).
--- Screens: BOOT -> SCOPE <-> SETTINGS <-> LOG   (left/right cycle the last three)
+-- Control FSM + settings registers
+-- Buttons: right, up, select, inject (conditioned 1-clock pulses).
+-- Screens: BOOT -> SCOPE -> SETTINGS -> LOG -> SCOPE ...   (right cycles the last three)
 --   BOOT     : waits BOOT_FRAMES frame_ticks, or select skips it
---   SCOPE    : up/down move the threshold
---   SETTINGS : up/down move the highlighted row, select changes that row
+--   SCOPE    : up raises the threshold, select lowers it
+--   SETTINGS : up moves the highlight to the next row (wraps), select changes that row
 --   LOG      : nothing to change yet (event log is an extra)
 -- Inject works on every screen except BOOT.
 -- The flip switches write filter_en / surprise_en whenever they change;
@@ -25,10 +26,8 @@ entity control_fsm is
         rst           : in  std_logic;  -- active-high sync reset
         frame_tick    : in  std_logic;
         -- conditioned inputs (1-clock pulses, switches are levels)
-        btn_left      : in  std_logic;
         btn_right     : in  std_logic;
         btn_up        : in  std_logic;
-        btn_down      : in  std_logic;
         btn_select    : in  std_logic;
         btn_inject    : in  std_logic;
         sw_filter     : in  std_logic;
@@ -73,8 +72,8 @@ begin
     source_sel    <= source_r;
     threshold     <= std_logic_vector(to_unsigned(thr_r, 12));
     surprise_en   <= surprise_r;
-    
-        process(clk_25m)
+
+    process(clk_25m)
     begin
         if rising_edge(clk_25m) then
             if rst = '1' then
@@ -121,27 +120,22 @@ begin
                         end if;
 
                         if btn_right = '1' then
+                            -- the only navigation button: SCOPE -> SETTINGS -> LOG -> SCOPE
                             case state is
                                 when S_SCOPE    => state <= S_SETTINGS;
                                 when S_SETTINGS => state <= S_LOG;
                                 when others     => state <= S_SCOPE;
                             end case;
-                        elsif btn_left = '1' then
-                            case state is
-                                when S_SCOPE    => state <= S_LOG;
-                                when S_SETTINGS => state <= S_SCOPE;
-                                when others     => state <= S_SETTINGS;
-                            end case;
                         else
                             case state is
                                 when S_SCOPE =>
-                                    if btn_up = '1' then
+                                    if btn_up = '1' then               -- raise threshold
                                         if thr_r + THRESH_STEP > THRESH_MAX then
                                             thr_r <= THRESH_MAX;
                                         else
                                             thr_r <= thr_r + THRESH_STEP;
                                         end if;
-                                    elsif btn_down = '1' then
+                                    elsif btn_select = '1' then        -- lower threshold
                                         if thr_r < THRESH_MIN + THRESH_STEP then
                                             thr_r <= THRESH_MIN;
                                         else
@@ -150,19 +144,13 @@ begin
                                     end if;
 
                                 when S_SETTINGS =>
-                                    if btn_up = '1' then
-                                        if row = 0 then
-                                            row <= NUM_ROWS - 1;
-                                        else
-                                            row <= row - 1;
-                                        end if;
-                                    elsif btn_down = '1' then
+                                    if btn_up = '1' then               -- next row, wraps around
                                         if row = NUM_ROWS - 1 then
                                             row <= 0;
                                         else
                                             row <= row + 1;
                                         end if;
-                                    elsif btn_select = '1' then
+                                    elsif btn_select = '1' then        -- change the highlighted row
                                         case row is
                                             when ROW_FILTER   => filter_r   <= not filter_r;
                                             when ROW_NOISE    => noise_r    <= noise_r + 1;  -- 3 wraps to 0

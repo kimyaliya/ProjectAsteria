@@ -2,7 +2,7 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
 -- Person 3's whole part in one block, so the top level only instantiates this:
---   8 x input_conditioner (6 buttons + 2 switches) -> control_fsm
+--   6 x input_conditioner (4 buttons + 2 switches) -> control_fsm
 --   peak_detector_fsm (reads the settings) -> alert_driver
 entity control_block is
     generic (
@@ -23,10 +23,8 @@ entity control_block is
         raw_sample    : in  std_logic_vector(11 downto 0);
         clean_sample  : in  std_logic_vector(11 downto 0);
         -- raw pins from the console
-        btn_left      : in  std_logic;
         btn_right     : in  std_logic;
         btn_up        : in  std_logic;
-        btn_down      : in  std_logic;
         btn_select    : in  std_logic;
         btn_inject    : in  std_logic;
         sw_filter     : in  std_logic;
@@ -51,8 +49,8 @@ entity control_block is
 end entity control_block;
 
 architecture Behavioral of control_block is
-    signal btn_raw_v : std_logic_vector(5 downto 0);
-    signal btn_p     : std_logic_vector(5 downto 0);  -- 0 left,1 right,2 up,3 down,4 select,5 inject
+    signal btn_raw_v : std_logic_vector(3 downto 0);
+    signal btn_p     : std_logic_vector(3 downto 0);  -- 0 right, 1 up, 2 select, 3 inject
     signal sw_raw_v  : std_logic_vector(1 downto 0);
     signal sw_lvl    : std_logic_vector(1 downto 0);  -- 0 filter, 1 surprise
 
@@ -60,10 +58,10 @@ architecture Behavioral of control_block is
     signal threshold_i : std_logic_vector(11 downto 0);
     signal event_i     : std_logic;
 begin
-    btn_raw_v <= btn_inject & btn_select & btn_down & btn_up & btn_right & btn_left;
+    btn_raw_v <= btn_inject & btn_select & btn_up & btn_right;
     sw_raw_v  <= sw_surprise & sw_filter;
 
-    gen_btn : for i in 0 to 5 generate
+    gen_btn : for i in 0 to 3 generate
         u_cond : entity work.input_conditioner
             generic map (DEBOUNCE_TICKS => DEBOUNCE_TICKS, ACTIVE_LOW => BTN_ACTIVE_LOW)
             port map (clk_25m => clk_25m, rst => rst, raw_btn => btn_raw_v(i),
@@ -81,8 +79,8 @@ begin
         generic map (BOOT_FRAMES => BOOT_FRAMES)
         port map (
             clk_25m => clk_25m, rst => rst, frame_tick => frame_tick,
-            btn_left => btn_p(0), btn_right => btn_p(1), btn_up => btn_p(2),
-            btn_down => btn_p(3), btn_select => btn_p(4), btn_inject => btn_p(5),
+            btn_right => btn_p(0), btn_up => btn_p(1),
+            btn_select => btn_p(2), btn_inject => btn_p(3),
             sw_filter => sw_lvl(0), sw_surprise => sw_lvl(1),
             screen_sel => screen_sel, highlight_sel => highlight_sel,
             filter_en => filter_i, noise_lvl => noise_lvl, source_sel => source_sel,

@@ -224,8 +224,8 @@ architecture Behavioral of stardeck_top is
 
 begin
 
-    -- Reset when PLL is not locked or btn(3) is pressed
-    sys_rst <= (not pll_locked) or btn(3);
+    -- Reset when PLL is not locked or sw(3) is flipped up
+    sys_rst <= (not pll_locked) or sw(3);
 
     -- Clock Generation (clk_wiz_0) & Sample Tick Generator
     u_clk_wiz : clk_wiz_0
@@ -259,7 +259,8 @@ begin
     u_control : control_block
         generic map (
             DEBOUNCE_TICKS => 375_000,
-            BTN_ACTIVE_LOW => false 
+            BTN_ACTIVE_LOW => false,
+            SW_ACTIVE_LOW => false
         )
         port map (
             clk_25m       => clk_25,

@@ -18,7 +18,7 @@ architecture Behavioral of tb_control_block is
     signal raw_sample   : std_logic_vector(11 downto 0) := (others => '0');
     signal clean_sample : std_logic_vector(11 downto 0) := (others => '0');
     -- buttons idle high (pull-up), pressed = low; switch is active-high here
-    signal btn_left, btn_right, btn_up, btn_down, btn_select, btn_inject : std_logic := '1';
+    signal btn_right, btn_up, btn_select, btn_inject : std_logic := '1';
     signal sw_filter, sw_surprise : std_logic := '0';
 
     signal screen_sel    : std_logic_vector(1 downto 0);
@@ -44,8 +44,8 @@ begin
                      LED_TICKS => 60, BEEP_TICKS => 30, TONE_HALF => 3)
         port map (clk_25m => clk_25m, rst => rst, frame_tick => frame_tick,
                   sample_tick => sample_tick, raw_sample => raw_sample, clean_sample => clean_sample,
-                  btn_left => btn_left, btn_right => btn_right, btn_up => btn_up,
-                  btn_down => btn_down, btn_select => btn_select, btn_inject => btn_inject,
+                  btn_right => btn_right, btn_up => btn_up,
+                  btn_select => btn_select, btn_inject => btn_inject,
                   sw_filter => sw_filter, sw_surprise => sw_surprise,
                   screen_sel => screen_sel, highlight_sel => highlight_sel,
                   filter_en => filter_en, noise_lvl => noise_lvl, source_sel => source_sel,
@@ -151,12 +151,12 @@ begin
         press(btn_inject);
         check(inject_count = 1, "T5 inject should give exactly 1 pulse, got " & integer'image(inject_count));
 
-        -- Test 6: raising the threshold above the bump hides it
+        -- Test 6: raising the threshold above the bump hides it (up raises, select lowers)
         for i in 1 to 14 loop press(btn_up); end loop;     -- 384 + 14*32 = 832 > 800
         check(to_integer(unsigned(threshold)) = 832, "T6 threshold should be 832");
         bump(false);
         check(event_count = 2, "T6 bump below threshold must not fire, got " & integer'image(event_count));
-        for i in 1 to 14 loop press(btn_down); end loop;
+        for i in 1 to 14 loop press(btn_select); end loop;
         bump(false);
         check(event_count = 3, "T6 bump fires again after lowering threshold");
 
@@ -165,8 +165,8 @@ begin
         check(screen_sel = SCREEN_SETTINGS, "T7 right -> SETTINGS");
         press(btn_select);
         check(filter_en = '0', "T7 select on filter row toggles filter (switch was on -> off)");
-        press(btn_left);
-        check(screen_sel = SCREEN_SCOPE, "T7 left -> SCOPE");
+        press(btn_right); press(btn_right);
+        check(screen_sel = SCREEN_SCOPE, "T7 right, right -> back to SCOPE");
 
         report "PASS: All control_block tests passed successfully!" severity note;
         sim_done <= '1';

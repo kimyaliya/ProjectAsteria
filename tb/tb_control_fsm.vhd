@@ -12,7 +12,7 @@ architecture Behavioral of tb_control_fsm is
     signal clk_25m, sim_done : std_logic := '0';
     signal rst        : std_logic := '1';
     signal frame_tick : std_logic := '0';
-    signal btn_left, btn_right, btn_up, btn_down, btn_select, btn_inject : std_logic := '0';
+    signal btn_right, btn_up, btn_select, btn_inject : std_logic := '0';
     signal sw_filter, sw_surprise : std_logic := '0';
 
     signal screen_sel    : std_logic_vector(1 downto 0);
@@ -34,8 +34,8 @@ begin
         generic map (BOOT_FRAMES => 3, THRESH_DEFAULT => 384, THRESH_MIN => 0,
                      THRESH_MAX => 1600, THRESH_STEP => 32)
         port map (clk_25m => clk_25m, rst => rst, frame_tick => frame_tick,
-                  btn_left => btn_left, btn_right => btn_right, btn_up => btn_up,
-                  btn_down => btn_down, btn_select => btn_select, btn_inject => btn_inject,
+                  btn_right => btn_right, btn_up => btn_up,
+                  btn_select => btn_select, btn_inject => btn_inject,
                   sw_filter => sw_filter, sw_surprise => sw_surprise,
                   screen_sel => screen_sel, highlight_sel => highlight_sel,
                   filter_en => filter_en, noise_lvl => noise_lvl, source_sel => source_sel,
@@ -108,6 +108,8 @@ begin
         check(to_integer(unsigned(threshold)) = 384, "T1 default threshold should be 384");
         press(btn_inject);
         check(inject_count = 0, "T1 inject must be ignored on BOOT screen");
+        press(btn_right); press(btn_up);
+        check(screen_sel = SCREEN_BOOT, "T1 right/up must be ignored on BOOT screen");
         frame; frame;
         check(screen_sel = SCREEN_BOOT, "T1 still on BOOT after 2 of 3 frames");
         frame;
@@ -119,61 +121,60 @@ begin
         press(btn_select);
         check(screen_sel = SCREEN_SCOPE, "T2 select should skip BOOT");
 
-        -- Test 3: threshold on the scope screen (step 32, clamped to 0..1600)
+        -- Test 3: threshold on the scope screen: up raises, select lowers (step 32, clamped 0..1600)
         press(btn_up);
         check(to_integer(unsigned(threshold)) = 416, "T3 up should add 32");
-        press(btn_down); press(btn_down);
-        check(to_integer(unsigned(threshold)) = 352, "T3 two downs should subtract 64");
+        press(btn_select); press(btn_select);
+        check(to_integer(unsigned(threshold)) = 352, "T3 two selects should subtract 64");
         for i in 1 to 60 loop press(btn_up); end loop;
         check(to_integer(unsigned(threshold)) = 1600, "T3 threshold should clamp at 1600");
-        for i in 1 to 60 loop press(btn_down); end loop;
+        for i in 1 to 60 loop press(btn_select); end loop;
         check(to_integer(unsigned(threshold)) = 0, "T3 threshold should clamp at 0");
         for i in 1 to 12 loop press(btn_up); end loop;
         check(to_integer(unsigned(threshold)) = 384, "T3 back to 384");
 
-        -- Test 4: screen navigation (SCOPE -> SETTINGS -> LOG -> SCOPE)
+        -- Test 4: screen navigation with the single right button (SCOPE -> SETTINGS -> LOG -> SCOPE)
         press(btn_right); check(screen_sel = SCREEN_SETTINGS, "T4 right: SCOPE -> SETTINGS");
         press(btn_right); check(screen_sel = SCREEN_LOG,      "T4 right: SETTINGS -> LOG");
+        -- up and select do nothing on the LOG screen
+        thr0 := to_integer(unsigned(threshold));
+        press(btn_up); press(btn_select);
+        check(screen_sel = SCREEN_LOG, "T4 up/select must not leave the LOG screen");
+        check(to_integer(unsigned(threshold)) = thr0, "T4 up/select on LOG must not change the threshold");
         press(btn_right); check(screen_sel = SCREEN_SCOPE,    "T4 right: LOG -> SCOPE");
-        press(btn_left);  check(screen_sel = SCREEN_LOG,      "T4 left: SCOPE -> LOG");
-        press(btn_left);  check(screen_sel = SCREEN_SETTINGS, "T4 left: LOG -> SETTINGS");
-        press(btn_left);  check(screen_sel = SCREEN_SCOPE,    "T4 left: SETTINGS -> SCOPE");
 
         -- Test 5: every setting on the settings screen
         press(btn_right);   -- SETTINGS
         check(highlight_sel = "000", "T5 highlight starts on filter row");
-        press(btn_up);
-        check(highlight_sel = "100", "T5 up from row 0 wraps to the last row");
-        press(btn_down);
-        check(highlight_sel = "000", "T5 down from last row wraps to row 0");
 
         press(btn_select); check(filter_en = '1', "T5 select toggles filter on");
         press(btn_select); check(filter_en = '0', "T5 select toggles filter off");
 
-        press(btn_down);   check(highlight_sel = "001", "T5 highlight on noise row");
+        press(btn_up);     check(highlight_sel = "001", "T5 up moves highlight to noise row");
         press(btn_select); check(noise_lvl = "01", "T5 noise 1");
         press(btn_select); check(noise_lvl = "10", "T5 noise 2");
         press(btn_select); check(noise_lvl = "11", "T5 noise 3");
         press(btn_select); check(noise_lvl = "00", "T5 noise wraps to 0");
         press(btn_select); check(noise_lvl = "01", "T5 noise back to 1");
 
-        press(btn_down);   check(highlight_sel = "010", "T5 highlight on source row");
+        press(btn_up);     check(highlight_sel = "010", "T5 up moves highlight to source row");
         press(btn_select); check(source_sel = '1', "T5 source B");
         press(btn_select); check(source_sel = '0', "T5 source A");
 
-        press(btn_down);   check(highlight_sel = "011", "T5 highlight on threshold row");
+        press(btn_up);     check(highlight_sel = "011", "T5 up moves highlight to threshold row");
         thr0 := to_integer(unsigned(threshold));
         press(btn_select);
         check(to_integer(unsigned(threshold)) = thr0 + 32, "T5 select on threshold row adds 32");
 
-        press(btn_down);   check(highlight_sel = "100", "T5 highlight on surprise row");
+        press(btn_up);     check(highlight_sel = "100", "T5 up moves highlight to surprise row");
         press(btn_select); check(surprise_en = '1', "T5 surprise on");
         press(btn_select); check(surprise_en = '0', "T5 surprise off");
+        press(btn_up);     check(highlight_sel = "000", "T5 up from the last row wraps to row 0");
 
-        -- up/down on SETTINGS must not move the threshold
+        -- up on SETTINGS moves the highlight only, it must not move the threshold
         thr0 := to_integer(unsigned(threshold));
-        press(btn_up); press(btn_down);
-        check(to_integer(unsigned(threshold)) = thr0, "T5 up/down on settings must not change threshold");
+        press(btn_up);
+        check(to_integer(unsigned(threshold)) = thr0, "T5 up on settings must not change threshold");
 
         -- Test 6: flip switches write the settings
         sw_filter <= '1'; wait for 4 * CLK_PERIOD;
