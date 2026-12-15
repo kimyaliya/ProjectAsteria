@@ -1,0 +1,16 @@
+# Vivado generated projects and output products
+/build/
+/vivado/
+*.jou
+*.log
+*.str
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.gen/
+*.ip_user_files/
+.Xil/
+*.xpr
+__pycache__/
+*.pyc
