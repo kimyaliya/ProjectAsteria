@@ -1,0 +1,45 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Wed Dec 16 14:36:53 2026
+| Host         : Logan running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file D:/project_asteria/docs/reports/utilization_hierarchical.rpt
+| Design       : stardeck_top
+| Device       : xc7z010clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------------------+--------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|              Instance             |          Module          | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++-----------------------------------+--------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| stardeck_top                      |                    (top) |       3039 |       3039 |       0 |    0 | 844 |      3 |      1 |          3 |
+|   (stardeck_top)                  |                    (top) |          7 |          7 |       0 |    0 |  24 |      0 |      0 |          0 |
+|   u_control                       |            control_block |        213 |        213 |       0 |    0 | 250 |      0 |      0 |          0 |
+|     u_alert                       |             alert_driver |         73 |         73 |       0 |    0 |  62 |      0 |      0 |          0 |
+|     u_ctrl                        |              control_fsm |         66 |         66 |       0 |    0 |  25 |      0 |      0 |          0 |
+|   u_rgb2dvi                       |                rgb2dvi_0 |        155 |        155 |       0 |    0 | 134 |      0 |      0 |          0 |
+|     U0                            |        rgb2dvi_0_rgb2dvi |        155 |        155 |       0 |    0 | 134 |      0 |      0 |          0 |
+|       DataEncoders[0].DataEncoder |   rgb2dvi_0_TMDS_Encoder |         55 |         55 |       0 |    0 |  48 |      0 |      0 |          0 |
+|       DataEncoders[1].DataEncoder | rgb2dvi_0_TMDS_Encoder_1 |         50 |         50 |       0 |    0 |  42 |      0 |      0 |          0 |
+|       DataEncoders[2].DataEncoder | rgb2dvi_0_TMDS_Encoder_3 |         50 |         50 |       0 |    0 |  42 |      0 |      0 |          0 |
+|   u_scope_renderer                |           scope_renderer |        109 |        109 |       0 |    0 |  47 |      0 |      1 |          3 |
+|   u_signal_pipe                   |          signal_pipeline |       1772 |       1772 |       0 |    0 | 303 |      3 |      0 |          0 |
+|     U_NOISE                       |               lfsr_noise |        653 |        653 |       0 |    0 |  42 |      0 |      0 |          0 |
+|     U_BUMP                        |              bump_player |         63 |         63 |       0 |    0 |  28 |      0 |      0 |          0 |
+|     U_FIR                         |               fir_filter |       1053 |       1053 |       0 |    0 | 192 |      0 |      0 |          0 |
+|   u_text_overlay                  |             text_overlay |         66 |         66 |       0 |    0 |  66 |      0 |      0 |          0 |
+|   u_video_timing                  |         video_timing_gen |        728 |        728 |       0 |    0 |  20 |      0 |      0 |          0 |
++-----------------------------------+--------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

@@ -1,0 +1,36 @@
+Time resolution is 1 ps
+Note: TEST 1: System startup
+Time: 0 ps  Iteration: 0  Process: /stardeck_top_tb/stimulus  File: D:/project_asteria/tb/stardeck_top_tb.vhd
+Warning: NUMERIC_STD."=": metavalue detected, returning FALSE
+Time: 4 ns  Iteration: 2  Process: /stardeck_top_tb/DUT/u_rgb2dvi/U0/\DataEncoders(0)\/DataEncoder/line__154  File: D:/project_asteria/build/asteria/asteria.ip_user_files/ipstatic/src/TMDS_Encoder.vhd
+Warning: NUMERIC_STD."=": metavalue detected, returning FALSE
+Time: 4 ns  Iteration: 2  Process: /stardeck_top_tb/DUT/u_rgb2dvi/U0/\DataEncoders(1)\/DataEncoder/line__154  File: D:/project_asteria/build/asteria/asteria.ip_user_files/ipstatic/src/TMDS_Encoder.vhd
+Warning: NUMERIC_STD."=": metavalue detected, returning FALSE
+Time: 4 ns  Iteration: 2  Process: /stardeck_top_tb/DUT/u_rgb2dvi/U0/\DataEncoders(2)\/DataEncoder/line__154  File: D:/project_asteria/build/asteria/asteria.ip_user_files/ipstatic/src/TMDS_Encoder.vhd
+Warning: NUMERIC_STD."=": metavalue detected, returning FALSE
+Time: 284 ns  Iteration: 3  Process: /stardeck_top_tb/DUT/u_rgb2dvi/U0/\DataEncoders(0)\/DataEncoder/line__154  File: D:/project_asteria/build/asteria/asteria.ip_user_files/ipstatic/src/TMDS_Encoder.vhd
+Warning: NUMERIC_STD."=": metavalue detected, returning FALSE
+Time: 284 ns  Iteration: 3  Process: /stardeck_top_tb/DUT/u_rgb2dvi/U0/\DataEncoders(1)\/DataEncoder/line__154  File: D:/project_asteria/build/asteria/asteria.ip_user_files/ipstatic/src/TMDS_Encoder.vhd
+Warning: NUMERIC_STD."=": metavalue detected, returning FALSE
+Time: 284 ns  Iteration: 3  Process: /stardeck_top_tb/DUT/u_rgb2dvi/U0/\DataEncoders(2)\/DataEncoder/line__154  File: D:/project_asteria/build/asteria/asteria.ip_user_files/ipstatic/src/TMDS_Encoder.vhd
+Note: PASS: System startup
+Time: 1001 us  Iteration: 0  Process: /stardeck_top_tb/stimulus  File: D:/project_asteria/tb/stardeck_top_tb.vhd
+Note: TEST 2: HDMI clock
+Time: 1001 us  Iteration: 0  Process: /stardeck_top_tb/stimulus  File: D:/project_asteria/tb/stardeck_top_tb.vhd
+Note: PASS: HDMI clock detected
+Time: 1001036 ns  Iteration: 11  Process: /stardeck_top_tb/stimulus  File: D:/project_asteria/tb/stardeck_top_tb.vhd
+Note: TEST 3: Skip boot and enable filter
+Time: 1001036 ns  Iteration: 11  Process: /stardeck_top_tb/stimulus  File: D:/project_asteria/tb/stardeck_top_tb.vhd
+Note: PASS: Filter enabled
+Time: 21001036 ns  Iteration: 0  Process: /stardeck_top_tb/stimulus  File: D:/project_asteria/tb/stardeck_top_tb.vhd
+Note: TEST 4: Manual flare injection
+Time: 21001036 ns  Iteration: 0  Process: /stardeck_top_tb/stimulus  File: D:/project_asteria/tb/stardeck_top_tb.vhd
+Note: PASS: Manual flare activated
+Time: 41667764 ns  Iteration: 4  Process: /stardeck_top_tb/stimulus  File: D:/project_asteria/tb/stardeck_top_tb.vhd
+Note: TEST 5: System reset
+Time: 41667764 ns  Iteration: 4  Process: /stardeck_top_tb/stimulus  File: D:/project_asteria/tb/stardeck_top_tb.vhd
+Note: PASS: System reset
+Time: 41668764 ns  Iteration: 0  Process: /stardeck_top_tb/stimulus  File: D:/project_asteria/tb/stardeck_top_tb.vhd
+Note: ALL INTEGRATED SMOKE TESTS PASSED
+Time: 41668764 ns  Iteration: 0  Process: /stardeck_top_tb/stimulus  File: D:/project_asteria/tb/stardeck_top_tb.vhd
+$stop called at time : 41668764 ns : File "D:/project_asteria/tb/stardeck_top_tb.vhd" Line 140

@@ -14,3 +14,12 @@
 *.xpr
 __pycache__/
 *.pyc
+
+build/
+.Xil/
+*.jou
+*.wdb
+*.str
+
+*.bak
+release/
