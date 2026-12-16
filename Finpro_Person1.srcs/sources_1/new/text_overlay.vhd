@@ -75,22 +75,23 @@ architecture Behavioral of text_overlay is
     type star_row_t is array (0 to 15) of integer range 0 to 5;
     type star_rom_t is array (0 to 15) of star_row_t;
 
+    -- updated star mascot
     constant STAR_ROM : star_rom_t := (
         0  => (0,0,0,0,0,0,0,4,4,0,0,0,0,0,0,0),
-        1  => (0,0,0,0,0,0,4,1,1,4,0,0,0,0,0,0),
-        2  => (0,0,0,0,0,4,3,1,1,3,4,0,0,0,0,0),
-        3  => (0,0,0,0,4,3,1,1,1,1,3,4,0,0,0,0),
-        4  => (0,4,4,4,1,1,1,1,1,1,1,1,4,4,4,0),
-        5  => (4,3,1,1,1,1,5,1,1,5,1,1,1,1,3,4),
-        6  => (4,1,1,1,1,1,5,1,1,5,1,1,1,1,1,4),
-        7  => (0,4,1,1,1,1,2,1,1,2,1,1,1,1,4,0),
-        8  => (0,0,4,1,1,1,1,1,1,1,1,1,1,4,0,0),
-        9  => (0,0,0,4,1,1,1,1,1,1,1,1,4,0,0,0),
-        10 => (0,0,0,4,1,1,2,1,1,2,1,1,4,0,0,0),
-        11 => (0,0,4,1,1,2,0,1,1,0,2,1,1,4,0,0),
-        12 => (0,4,1,1,2,0,0,0,0,0,0,2,1,1,4,0),
-        13 => (0,4,1,2,0,0,0,0,0,0,0,0,2,1,4,0),
-        14 => (0,4,4,4,0,0,0,0,0,0,0,0,4,4,4,0),
+        1  => (0,0,0,0,0,0,4,3,1,4,0,0,0,0,0,0),
+        2  => (0,0,0,0,0,0,4,1,1,4,0,0,0,0,0,0),
+        3  => (0,4,4,4,4,4,1,1,1,1,4,4,4,4,4,0),
+        4  => (4,3,1,1,1,1,1,1,1,1,1,1,1,1,4,0),
+        5  => (0,4,1,1,1,5,1,1,1,5,1,1,1,4,0,0),
+        6  => (0,0,4,1,1,5,1,1,1,5,1,1,4,0,0,0),
+        7  => (0,0,0,4,1,1,1,1,1,1,1,2,4,0,0,0),
+        8  => (0,0,0,4,1,1,1,2,2,1,1,2,4,0,0,0),
+        9  => (0,0,4,1,1,1,2,0,0,2,1,1,2,4,0,0),
+        10 => (0,4,1,1,2,2,0,0,0,0,2,2,1,2,4,0),
+        11 => (0,4,1,2,0,0,0,0,0,0,0,0,2,2,4,0),
+        12 => (4,1,2,0,0,0,0,0,0,0,0,0,0,2,4,0),
+        13 => (4,4,4,0,0,0,0,0,0,0,0,0,0,4,4,0),
+        14 => (0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0),
         15 => (0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)
     );
 
@@ -150,7 +151,7 @@ architecture Behavioral of text_overlay is
     constant TITLE_STR  : string(1 to 8)  := "STARDECK";
     constant MODE0_STR  : string(1 to 12) := "MODE:RAW+CLN";
     constant MODE1_STR  : string(1 to 12) := "MODE:CLEAN  ";
-    constant BANNER_STR : string(1 to 24) := "*** SIGNAL DETECTED! ***";
+    constant BANNER_STR : string(1 to 24) := "SIGNAL DETECTED! >-<";
     constant FOOTER_STR : string(1 to 55) := "[BTN0] MODE   [BTN1] THR+   [BTN2] NOISE   [BTN3] FLARE";
 
     constant ALERT_HOLD_MAX : integer := 50000000;
@@ -334,10 +335,10 @@ begin
                     end if;
 
                     if (py = 64) or (py = 95) or (px = 180) or (px = 459) then
-                        -- gold
-                        text_r <= x"FF";
-                        text_g <= x"D7";
-                        text_b <= x"00";
+                        -- strawberry pink
+                        text_r <= x"F9";
+                        text_g <= x"D1";
+                        text_b <= x"D9";
                     elsif star_code /= 0 then
                         case star_code is
                             when 1 =>
@@ -346,7 +347,7 @@ begin
                                 text_g <= x"E6";
                                 text_b <= x"00";
                             when 2 =>
-                                -- warm gold/orange shading
+                                -- orange shading
                                 text_r <= x"F5";
                                 text_g <= x"9E";
                                 text_b <= x"0B";
@@ -367,15 +368,15 @@ begin
                                 text_b <= x"00";
                         end case;
                     elsif ink = '1' then
-                        -- white
-                        text_r <= x"FF";
-                        text_g <= x"FF";
-                        text_b <= x"FF";
+                        -- pinky pinky text
+                        text_r <= x"F9";
+                        text_g <= x"D1";
+                        text_b <= x"D9";
                     else
-                        -- red
-                        text_r <= x"B9";
-                        text_g <= x"14";
-                        text_b <= x"14";
+                        -- carry my matcha 
+                        text_r <= x"83";
+                        text_g <= x"8F";
+                        text_b <= x"58";
                     end if;
 
                 -- the controls
